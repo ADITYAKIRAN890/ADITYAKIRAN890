@@ -19,13 +19,23 @@ This is the working log for deliberate, reviewable open-source work. It is not a
 7. A contribution counts as a meaningful portfolio outcome only when the work is real and documented. A merged PR is valuable, but a well-researched issue investigation or maintainer discussion is not a merged contribution.
 8. Never fabricate benchmarks, tests, authorship, issue ownership, or acceptance.
 
-## Project shortlist — research stage only
+## Primary target — Kubeflow ecosystem
 
-| Project | Why it matches | Current decision |
+The contribution target is now Kubeflow, not OpenVINO/OpenMS. Start with the Python SDK and Pipelines SDK because they connect directly to Python, ML workflows, APIs, and testing. Kubernetes concepts will be learned alongside the codebase.
+
+| Repository | Focus | Current decision |
 |---|---|---|
-| OpenVINO | Strong AI/ML and inference-engine fit; Python + C++ opportunity | Monitor for a fresh, unclaimed, reproducible issue. Do not take issue #39340 without checking its active state and maintainers' direction. |
-| OpenMS | C++/Python, scientific computing, file formats, tests and CI | Secondary learning track. Current candidate issues #10876 and #10785 have active discussion/claimed work; do not duplicate. |
-| scikit-learn | Python, ML, testing, APIs, documentation | Monitor for a concrete unclaimed issue aligned with current skill level. |
+| [kubeflow/sdk](https://github.com/kubeflow/sdk) | Python SDK for AI workloads on Kubernetes; Trainer, Optimizer, Spark clients | Primary codebase for orientation and first contribution candidate. |
+| [kubeflow/pipelines](https://github.com/kubeflow/pipelines) | KFP Python SDK, DSL, pipeline compilation and orchestration | Primary adjacent codebase; investigate small reproducible SDK bugs after checking ownership. |
+| [kubeflow/trainer](https://github.com/kubeflow/trainer) | Distributed training on Kubernetes, controllers, APIs, E2E | Learn architecture after SDK basics; many tasks need Kubernetes/controller knowledge. |
+
+### Live issue triage — 15 December 2026
+
+- `kubeflow/sdk#1061` asks to add Python 3.12/3.13/3.14 to CI. It is open, but its issue description already contains a proposed change and successful test results on macOS; a second contributor has also posted Windows results. **Do not duplicate this task.**
+- `kubeflow/pipelines#16504` reports invalid non-object JSON accepted by `kfp dsl compile`. It is open and reproducible, but the reporter has already posted that a preliminary fix and regression tests are ready locally and asked maintainers to assign it. **Do not claim or implement this issue unless the reporter/maintainers explicitly confirm it is available.**
+- `kubeflow/pipelines#16505` reports integer precision loss beyond ±(2^53−1). It is open, but desired behaviour (error vs warning and scope) is awaiting maintainer clarification. **Do not implement until maintainers decide the expected behaviour.**
+
+These are useful examples for learning issue triage, not assignments. We must re-check live status before selecting any task.
 
 ## First 2-week plan
 
@@ -33,23 +43,23 @@ Dates are a proposed study cadence, not issue deadlines. Adjust around college e
 
 ### Week 1 — 16 to 22 December 2026
 
-- [ ] **16 Dec — Profile & baseline:** confirm profile README renders; record current pinned repos, repository descriptions, languages, and recent contribution baseline.
-- [ ] **17 Dec — OpenVINO orientation:** clone/fork locally, read CONTRIBUTING.md, CONTRIBUTING_PR.md, AI_USAGE_POLICY.md; build a map of relevant Python/C++ components.
-- [ ] **18 Dec — Issue triage:** inspect candidate issue history, comments, linked PRs, labels, reproducibility, and whether someone is already working on it. No coding until confirmed.
-- [ ] **19 Dec — Reproduction practice:** build a minimal local reproducer for a confirmed bug or a project-approved test task. Record commands and outputs.
-- [ ] **20 Dec — Testing practice:** identify the smallest relevant test target; run baseline tests and understand the failure/success signal.
-- [ ] **21 Dec — Contribution proposal:** write a short technical plan with scope, files likely involved, tests, risks, and questions for maintainers.
-- [ ] **22 Dec — Weekly review:** update the contribution log; decide continue / ask maintainer / reject candidate.
+- [ ] **16 Dec — Kubeflow orientation:** read the Kubeflow community contributor guide and AI policy; understand project structure and communication channels.
+- [ ] **17 Dec — SDK setup:** fork and clone `kubeflow/sdk`; read its CONTRIBUTING.md; install `uv` and pre-commit; inspect Makefile and `pyproject.toml`.
+- [ ] **18 Dec — Baseline tests:** run `make install-dev`, `make verify`, and `make test-python` as appropriate; record exact results and environment.
+- [ ] **19 Dec — SDK architecture:** trace TrainerClient, OptimizerClient and shared utilities; map key modules and tests.
+- [ ] **20 Dec — Pipelines orientation:** read `kubeflow/pipelines` contribution guide and understand SDK/DSL package structure.
+- [ ] **21 Dec — Issue triage:** refresh open issues and PRs; check comments, assignees, competing work, reproduction, and maintainer expectations. Do not code on a claimed/unclear issue.
+- [ ] **22 Dec — Weekly review:** select one genuinely available, bounded issue or continue codebase study; write a technical plan.
 
 ### Week 2 — 23 to 29 December 2026
 
-- [ ] **23 Dec — Code reading:** trace the relevant implementation and existing tests; draw a small call-flow/data-flow note.
-- [ ] **24 Dec — Test-first exercise:** write a failing regression test locally only after confirming the issue and expected behaviour.
-- [ ] **25 Dec — Light review / rest:** read project style and inspect comparable merged PRs; no forced activity.
-- [ ] **26 Dec — Minimal implementation:** implement the smallest change that addresses the confirmed root cause.
-- [ ] **27 Dec — Validation:** run focused tests, lint/format checks, and regression cases; record exact results.
-- [ ] **28 Dec — Self-review:** inspect diff for scope creep, compatibility, naming, error handling, and missing tests.
-- [ ] **29 Dec — Maintainer-ready checkpoint:** ask for feedback or open a draft PR only if project rules allow and tests are meaningful; otherwise continue locally.
+- [ ] **23 Dec — Reproduction:** create a minimal reproducer for the maintainer-approved issue and capture baseline output.
+- [ ] **24 Dec — Tests:** locate the closest existing unit tests and define regression cases before implementation.
+- [ ] **25 Dec — Light review / rest:** read comparable merged PRs and Kubeflow review conventions.
+- [ ] **26 Dec — Minimal implementation:** implement only the confirmed behaviour in the smallest sensible scope.
+- [ ] **27 Dec — Validation:** run focused tests, `make verify`, and broader tests if feasible; record exact output.
+- [ ] **28 Dec — Self-review:** inspect diff, type handling, error messages, compatibility, documentation and test quality.
+- [ ] **29 Dec — Maintainer-ready checkpoint:** request feedback or open a PR only after issue ownership/scope is clear and repository requirements are met.
 
 ## Issue selection checklist
 
@@ -67,7 +77,7 @@ A candidate can move to **Selected** only when all mandatory checks pass:
 
 | Date | Repository / issue | Work performed | Evidence (commit, test log, discussion, PR) | Result / next action |
 |---|---|---|---|---|
-| 15 Dec 2026 | Planning | Profile README revised; issue candidates researched | Profile README commit | Await user availability and select a fresh issue |
+| 15 Dec 2026 | Planning | Profile focus aligned to Kubeflow; SDK/Pipelines issues triaged | [Profile README commit](https://github.com/ADITYAKIRAN890/ADITYAKIRAN890/commit/fe40381d77c48e2a313132df0d97bd4117d790d1) | Begin Kubeflow SDK environment setup; no upstream contribution claimed yet |
 
 ## Weekly review template
 
