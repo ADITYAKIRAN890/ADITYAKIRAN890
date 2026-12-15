@@ -8,7 +8,6 @@ I build practical machine-learning and software projects, with experience across
 - 🧠 Interests: machine learning, computer vision, model workflows, and reliable ML systems
 - 🐍 Working stack: Python, PyTorch, TensorFlow, scikit-learn, Flask, SQL
 - ☸️ Current open-source learning focus: Kubeflow, Kubernetes, ML workflows, SDKs, and testing
-- 🌱 Preparing for GSoC 2027; learning the contribution workflow through issue investigation, reproducible tests, and reviewable changes
 - 🌐 Portfolio: [adityakiranshukla.vercel.app](https://adityakiranshukla.vercel.app)
 
 ---
@@ -61,7 +60,7 @@ Kubernetes fundamentals • Kubeflow Pipelines • Kubeflow SDK • containerise
 
 My current target is the **[Kubeflow ecosystem](https://github.com/kubeflow)**. I am starting with repository orientation, understanding contribution conventions, reproducing issues, and building tested, maintainable changes. I will list specific upstream contributions here only after they are genuinely submitted or merged.
 
-Contribution notes and evidence: [GSoC 2027 Contribution Tracker](./GSOC_2027_CONTRIBUTION_TRACKER.md).
+Contribution notes and evidence: [Kubeflow Contribution Tracker](./GSOC_2027_CONTRIBUTION_TRACKER.md).
 
 ---
 
